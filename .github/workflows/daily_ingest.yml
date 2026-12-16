@@ -52,3 +52,42 @@ jobs:
             git commit -m "Update daily market snapshots"
             git push
           fi
+
+      - name: Notify maintainers on failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          JOB_NAME: ${{ github.job }}
+          REF_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "::error::DISCORD_WEBHOOK_URL secret is required to send failure alerts."
+            exit 1
+          fi
+
+          payload="$(python - <<'PY'
+          import json
+          import os
+
+          content = "\n".join([
+              "Daily market ingestion failed.",
+              f"Workflow: {os.environ['WORKFLOW_NAME']}",
+              f"Job: {os.environ['JOB_NAME']}",
+              f"Ref: {os.environ['REF_NAME']}",
+              f"Commit: {os.environ['COMMIT_SHA']}",
+              f"Run: {os.environ['RUN_URL']}",
+          ])
+          print(json.dumps({
+              "content": content,
+              "allowed_mentions": {"parse": []},
+          }))
+          PY
+          )"
+
+          curl --fail --silent --show-error \
+            --header "Content-Type: application/json" \
+            --data "$payload" \
+            "$DISCORD_WEBHOOK_URL"

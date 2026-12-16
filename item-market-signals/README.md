@@ -85,6 +85,18 @@ python scripts/run_feature_build.py
 Each ingestion run writes a dated snapshot instead of overwriting the previous
 one. Trend views become more useful as snapshot history accumulates.
 
+## Daily workflow failure alerts
+
+The daily GitHub Actions ingestion workflow can send a Discord notification
+when a run fails. Configure a repository Actions secret named
+`DISCORD_WEBHOOK_URL` with the webhook URL in **Settings > Secrets and variables
+> Actions**. Keep the webhook URL private; do not commit it to the repository.
+
+The alert includes the workflow, job, ref, commit, and run URL. The notification
+step runs only after a failure, and Discord mentions are disabled. If the
+secret is missing or the webhook request fails, the workflow reports the
+notification error in its logs.
+
 ## Use the CLI
 
 ```bash
