@@ -57,6 +57,8 @@ def compute_trend(
         history[history["join_key"] == item_join_key]
         .sort_values("snapshot_date")
     )
+    item_history[value_column] = pd.to_numeric(item_history[value_column], errors="coerce")
+    item_history = item_history.dropna(subset=[value_column])
 
     n_snapshots = item_history["snapshot_date"].nunique()
     if n_snapshots < MIN_SNAPSHOTS:
@@ -64,6 +66,8 @@ def compute_trend(
 
     first = item_history.iloc[0]
     last = item_history.iloc[-1]
+    low = item_history.loc[item_history[value_column].idxmin()]
+    high = item_history.loc[item_history[value_column].idxmax()]
 
     pct_change = ((last[value_column] - first[value_column]) / first[value_column]) * 100
 
@@ -74,6 +78,10 @@ def compute_trend(
         "first_value": first[value_column],
         "last_date": last["snapshot_date"],
         "last_value": last[value_column],
+        "low_date": low["snapshot_date"],
+        "low_value": low[value_column],
+        "high_date": high["snapshot_date"],
+        "high_value": high[value_column],
         "pct_change": round(pct_change, 2),
         "direction": "up" if pct_change > 0 else ("down" if pct_change < 0 else "flat"),
     }
