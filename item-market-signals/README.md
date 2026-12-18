@@ -24,7 +24,8 @@ estimates are labeled as model-derived, and uncertainty is shown plainly.
   - **Item lookup** - one-item value, confidence band, asking-price verdict
   - **Trade Simulator** - compare items on both sides of a proposed trade
   - **Model Insights** - regression diagnostics, anomaly table, SHAP breakdowns
-  - **Trend** - item value movement across dated snapshots
+  - **Trend** - first-to-latest value movement plus the observed low/high
+    prices and dates across snapshots
   - **Market Change Alerts** - latest-vs-previous snapshot review leads for
     value movement, demand-ratio movement, and `trade_count` activity changes
   - **Historical Signal Lab** - exploratory historical signal cohorts with
@@ -84,6 +85,9 @@ python scripts/run_feature_build.py
 
 Each ingestion run writes a dated snapshot instead of overwriting the previous
 one. Trend views become more useful as snapshot history accumulates.
+The Trend page keeps its first-to-latest percentage comparison and also shows
+the lowest and highest observed values with their snapshot dates, so
+intermediate price swings remain visible.
 
 ## Daily workflow failure alerts
 
