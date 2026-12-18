@@ -37,6 +37,69 @@ def test_compute_trend_accepts_metric_column(tmp_path: Path) -> None:
     assert trend["direction"] == "up"
 
 
+def test_compute_trend_reports_stable_price_range(tmp_path: Path) -> None:
+    for date in ("2026-08-25", "2026-08-26", "2026-08-27"):
+        _write_gpovalues_snapshot(
+            tmp_path,
+            date,
+            [
+                {"name": "Item A", "tier": "A", "value": 100, "trade_count": 10, "join_key": "item a"},
+            ],
+        )
+
+    trend = compute_trend("item a", tmp_path)
+
+    assert trend is not None
+    assert trend["pct_change"] == 0
+    assert trend["low_date"] == "2026-08-25"
+    assert trend["low_value"] == 100
+    assert trend["high_date"] == "2026-08-25"
+    assert trend["high_value"] == 100
+
+
+def test_compute_trend_reports_intermediate_price_volatility(tmp_path: Path) -> None:
+    for date, value in (
+        ("2026-08-25", 100),
+        ("2026-08-26", 250),
+        ("2026-08-27", 120),
+    ):
+        _write_gpovalues_snapshot(
+            tmp_path,
+            date,
+            [
+                {"name": "Item A", "tier": "A", "value": value, "trade_count": 10, "join_key": "item a"},
+            ],
+        )
+
+    trend = compute_trend("item a", tmp_path)
+
+    assert trend is not None
+    assert trend["pct_change"] == 20
+    assert trend["low_date"] == "2026-08-25"
+    assert trend["low_value"] == 100
+    assert trend["high_date"] == "2026-08-26"
+    assert trend["high_value"] == 250
+
+
+def test_compute_trend_requires_two_numeric_snapshot_dates(tmp_path: Path) -> None:
+    _write_gpovalues_snapshot(
+        tmp_path,
+        "2026-08-25",
+        [
+            {"name": "Item A", "tier": "A", "value": "unknown", "trade_count": 10, "join_key": "item a"},
+        ],
+    )
+    _write_gpovalues_snapshot(
+        tmp_path,
+        "2026-08-26",
+        [
+            {"name": "Item A", "tier": "A", "value": 100, "trade_count": 10, "join_key": "item a"},
+        ],
+    )
+
+    assert compute_trend("item a", tmp_path) is None
+
+
 def test_most_traded_reads_latest_snapshot_only(tmp_path: Path) -> None:
     _write_gpovalues_snapshot(
         tmp_path,
