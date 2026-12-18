@@ -157,7 +157,10 @@ def _trend_notice(trend: dict, metric_label: str = "Trend") -> None:
             f'<strong>{escape(trend["direction"])}</strong> '
             f'<span class="num">{trend["pct_change"]:+.1f}%</span> over '
             f'<span class="num">{trend["n_snapshots"]}</span> snapshots '
-            f'<span class="num">({escape(trend["first_date"])} -> {escape(trend["last_date"])})</span>.</div>'
+            f'<span class="num">({escape(trend["first_date"])} -> {escape(trend["last_date"])})</span>.'
+            f'<br>Snapshot range: low {escape(str(trend["low_date"]))} '
+            f'({_number_span(trend["low_value"])}) to high '
+            f'{escape(str(trend["high_date"]))} ({_number_span(trend["high_value"])}).</div>'
         ),
         unsafe_allow_html=True,
     )
