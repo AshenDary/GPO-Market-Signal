@@ -96,3 +96,6 @@
 : realpath: .venv/bin/: Operation not permitted
 : realpath: .venv/bin/: Operation not permitted
 : realpath: .venv/bin/: Operation not permitted
+: realpath: .venv/bin/: Operation not permitted
+: realpath: .venv/bin/: Operation not permitted
+: realpath: .venv/bin/: Operation not permitted
