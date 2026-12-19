@@ -243,9 +243,9 @@ Current work is validation, packaging, and model-quality refinement:
   Python 3.9; Streamlit Cloud may use a much newer runtime such as Python 3.14.
   Dependency issues can be runtime-specific, so verify both when changing
   packages like Streamlit, sklearn, Plotly, or SHAP.
-- **Plotly `titlefont` is deprecated.** Use nested title dictionaries such as
-  `xaxis={"title": {"text": "...", "font": {...}}}` instead of old
-  `titlefont` keys.
+- **Keep Plotly axis titles in the nested format.** Dashboard charts use
+  `xaxis={"title": {"text": "...", "font": {...}}}` and the equivalent for
+  `yaxis`; do not add deprecated `titlefont` keys.
 - **Value-regression SHAP explains encoded model features.** Categorical values
   appear as one-hot feature labels like `category_X` or `obtainability_Y`.
   Interpret them as model drivers in log-space, not literal money deltas.
