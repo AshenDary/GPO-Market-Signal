@@ -41,11 +41,14 @@ estimates are labeled as model-derived, and uncertainty is shown plainly.
 
 ## Setup
 
+Python 3.11 is the supported runtime for local development and Streamlit Cloud.
+On Windows, use `py -3.11` in place of `python3.11` in the setup command.
+
 Most commands should be run from this project folder:
 
 ```bash
 cd item-market-signals
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .

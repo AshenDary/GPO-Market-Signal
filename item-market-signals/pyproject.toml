@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "item-market-signals"
 version = "0.1.0"
 description = "Grand Piece Online item market dashboard and evaluator built on gpovalues snapshots."
-requires-python = ">=3.9"
+requires-python = ">=3.11,<3.12"
 
 [tool.setuptools.packages.find]
 where = ["src"]

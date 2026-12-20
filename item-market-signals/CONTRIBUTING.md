@@ -6,10 +6,13 @@ about uncertainty, and missing or ambiguous item matches must remain visible.
 
 ## Development setup
 
+Use Python 3.11, matching the package metadata, dev container, CI, and
+Streamlit Cloud runtime.
+
 From the `item-market-signals/` directory:
 
 ```bash
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
