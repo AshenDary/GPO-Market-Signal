@@ -239,10 +239,9 @@ Current work is validation, packaging, and model-quality refinement:
 - **Streamlit caches can look stale.** Use the page `Refresh data` button after
   running ingestion/build scripts. For hosted Streamlit Cloud, pushes may still
   require a manual app reboot before dependency/runtime changes take effect.
-- **Local Python and hosted Python may differ.** This machine currently runs
-  Python 3.9; Streamlit Cloud may use a much newer runtime such as Python 3.14.
-  Dependency issues can be runtime-specific, so verify both when changing
-  packages like Streamlit, sklearn, Plotly, or SHAP.
+- **Use Python 3.11 consistently.** The package metadata, `.python-version`,
+  Streamlit Cloud `runtime.txt`, dev container, and CI target Python 3.11.
+  Verify dependency changes against this runtime.
 - **Keep Plotly axis titles in the nested format.** Dashboard charts use
   `xaxis={"title": {"text": "...", "font": {...}}}` and the equivalent for
   `yaxis`; do not add deprecated `titlefont` keys.
