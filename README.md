@@ -27,9 +27,11 @@ The active Python project lives in [`item-market-signals/`](item-market-signals/
 
 ## Quick Start
 
+Python 3.11 is the supported runtime.
+
 ```bash
 cd item-market-signals
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
