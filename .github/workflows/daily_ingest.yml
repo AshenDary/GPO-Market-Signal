@@ -29,8 +29,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          pip install -r requirements.txt
-          pip install -e .
+          python -m pip install -r ../requirements.txt
+          python -m pip install -e .
 
       - name: Pull gpovalues snapshot
         run: python scripts/run_ingest_gpovalues.py

@@ -33,8 +33,8 @@ Python 3.11 is the supported runtime.
 cd item-market-signals
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
+python -m pip install -r ../requirements.txt
+python -m pip install -e .
 pytest
 ```
 
@@ -64,12 +64,13 @@ python -m market_signals.evaluator.evaluate "Candy Cane" --asking-price 300000
 ```text
 GPO_Market/
   README.md
-  requirements.txt                 # kept in sync with project requirements
+  requirements.txt                 # canonical dependency source
   item-market-signals/
     README.md
     CONTEXT.md
     ROADMAP.md
     SKILLS.md
+    pyproject.toml                 # package metadata
     dashboard/
     data/
     outputs/

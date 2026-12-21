@@ -224,8 +224,9 @@ Current work is validation, packaging, and model-quality refinement:
 
 ## Known gotchas
 
-- **There are two requirements files.** Keep repo-root `requirements.txt` and
-  `item-market-signals/requirements.txt` in sync when adding dependencies.
+- **The repository-root `requirements.txt` is canonical.** Add runtime and
+  development dependencies there. Local setup, the dev container, CI, and
+  Streamlit Community Cloud all install from this one file.
 - **Git root vs project folder is easy to mix up.** The repository root is
   `GPO_Market/`; the active Python project is `GPO_Market/item-market-signals/`.
   Most commands should be run after `cd item-market-signals`.

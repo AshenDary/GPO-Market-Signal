@@ -88,5 +88,5 @@ diagnostics.
 - Tests remain offline; live network calls stay outside tests.
 - Dashboard additions reuse package modules rather than duplicating business
   logic in Streamlit.
-- Any dependency added to `item-market-signals/requirements.txt` is also added
-  to the repo-root `requirements.txt`.
+- Declare runtime and development dependencies in the repository-root
+  `requirements.txt`. Do not recreate the project-local duplicate.
