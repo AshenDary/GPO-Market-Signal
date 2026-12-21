@@ -14,8 +14,8 @@ From the `item-market-signals/` directory:
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
+python -m pip install -r ../requirements.txt
+python -m pip install -e .
 ```
 
 Run the offline test suite before opening a pull request:

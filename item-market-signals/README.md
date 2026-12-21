@@ -50,8 +50,8 @@ Most commands should be run from this project folder:
 cd item-market-signals
 python3.11 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pip install -e .
+python -m pip install -r ../requirements.txt
+python -m pip install -e .
 ```
 
 The editable install makes both `config` and `market_signals` importable from
@@ -190,7 +190,6 @@ item-market-signals/
   ROADMAP.md
   SKILLS.md
   pyproject.toml
-  requirements.txt
   dashboard/
     app.py
     pages/
