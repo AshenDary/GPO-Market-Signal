@@ -24,6 +24,17 @@ Run the offline test suite before opening a pull request:
 pytest
 ```
 
+Re-evaluate the structural value model against the committed feature matrix:
+
+```bash
+python scripts/run_value_model_case_study.py
+```
+
+This command is offline and read-only. CI runs it after the test suite and
+uploads the Markdown report as a short-lived workflow artifact. See
+[`MODEL_VALIDATION_CASE_STUDY.md`](MODEL_VALIDATION_CASE_STUDY.md) for
+interpretation and limitations.
+
 Tests must not call the live gpovalues API. Keep network requests in a fetch
 function and test the pure parsing or transformation function with a saved
 fixture instead.

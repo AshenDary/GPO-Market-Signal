@@ -15,6 +15,16 @@ those as unavailable rather than inferring them from the latest files. To
 inspect a different saved matrix, pass `--feature-matrix path/to/matrix.csv`;
 the report identifies that input separately.
 
+## Continuous Integration
+
+The offline Python workflow runs this command after the test suite for pull
+requests and pushes to `main`, using the committed feature matrix and no live
+data. It prints the report in the job log and uploads it as the
+`value-model-validation-report` artifact, retained for seven days. CI caches
+Python dependencies only; it recomputes the model and report on every run.
+Model metrics are reported for review and are not compared against
+performance thresholds.
+
 ## What Is Validated
 
 The runner calls the same `value_regression.py` functions as Model Insights.

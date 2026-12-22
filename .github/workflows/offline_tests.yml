@@ -23,6 +23,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Install project and test dependencies
         run: |
@@ -31,3 +33,17 @@ jobs:
 
       - name: Run offline tests
         run: python -m pytest -q
+
+      - name: Re-evaluate structural value model
+        run: |
+          python scripts/run_value_model_case_study.py \
+            | tee "$RUNNER_TEMP/value-model-validation.md"
+
+      - name: Upload model validation report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: value-model-validation-report
+          path: ${{ runner.temp }}/value-model-validation.md
+          if-no-files-found: error
+          retention-days: 7
