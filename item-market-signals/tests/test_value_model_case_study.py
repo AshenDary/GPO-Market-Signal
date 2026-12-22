@@ -118,3 +118,28 @@ def test_case_study_command_prints_expected_sections_offline() -> None:
         assert heading in completed.stdout
     assert "log-space" in completed.stdout
     assert "not unbiased holdout estimates" in completed.stdout
+
+
+def test_case_study_command_fails_when_training_data_is_below_minimum(
+    tmp_path: Path,
+) -> None:
+    small_matrix = tmp_path / "small_feature_matrix.csv"
+    pd.read_csv(FIXTURE).head(1).to_csv(small_matrix, index=False)
+
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "run_value_model_case_study.py"),
+            "--feature-matrix",
+            str(small_matrix),
+            "--min-training-samples",
+            "5",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert completed.returncode != 0
+    assert "Need at least 9 medium/high-confidence items to train" in completed.stderr
