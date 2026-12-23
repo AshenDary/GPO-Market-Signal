@@ -25,6 +25,29 @@ Python dependencies only; it recomputes the model and report on every run.
 Model metrics are reported for review and are not compared against
 performance thresholds.
 
+## Temporal Backtest
+
+Run the separate expanding-window evaluation against dated raw snapshots:
+
+```bash
+python scripts/run_temporal_value_backtest.py
+```
+
+For every evaluation date, the backtest rebuilds that date's feature state
+using the latest tier-reference snapshot available on or before that date.
+It trains on eligible item-date rows strictly earlier than the evaluation
+date and tests only on eligible rows from that later date. It evaluates the
+first available snapshot in each calendar month after the initial month,
+recording training/test counts, selected model, log-scale metrics, and
+value-unit errors. Windows with insufficient history or too few evaluation
+rows remain visible with explicit statuses.
+
+The output labels actual targets as observed gpovalues published estimates
+and predictions as model-derived values. It does not use future features to
+construct past states or claim realized market outcomes. CI runs the command
+offline and uploads its report as the `temporal-value-backtest-report`
+artifact for seven days.
+
 ## What Is Validated
 
 The runner calls the same `value_regression.py` functions as Model Insights.
@@ -64,12 +87,15 @@ currency deltas.
 
 ## Interpretation Limits
 
-This is one item-level random split, with no time-based validation or
-repeated-split stability estimate. Small selection/test partitions are noisy,
-and duplicate identities or shared market context could limit generalization.
-The structural feature set is limited, and results change
-when the feature matrix changes. An observed gpovalues value is a published
-estimate; a model prediction is model-derived; a residual is a diagnostic.
-None of these establishes a future price, a completed trade, or realized
-profit. The command's live calculations provide the examples and metrics so
-the narrative does not freeze a performance claim from an older snapshot.
+This case study uses one item-level random split and is not a time-based
+validation or repeated-split stability estimate. The separate temporal
+backtest reduces future-state leakage but still uses repeated published
+item-date observations, sparse monthly test dates, and one evolving data
+source; it is not a trade simulation or a guarantee of future performance.
+Small selection/test partitions are noisy, and duplicate identities or shared
+market context could limit generalization. The structural feature set is
+limited, and results change when snapshot history changes. An observed
+gpovalues value is a published estimate; a model prediction is model-derived;
+a residual is a diagnostic. None of these establishes a future price, a
+completed trade, or realized profit. Reports calculate examples and metrics
+from their inputs rather than freezing older performance claims.
