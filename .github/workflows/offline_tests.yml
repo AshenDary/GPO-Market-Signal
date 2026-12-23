@@ -39,11 +39,25 @@ jobs:
           python scripts/run_value_model_case_study.py \
             | tee "$RUNNER_TEMP/value-model-validation.md"
 
+      - name: Run temporal structural model backtest
+        run: |
+          python scripts/run_temporal_value_backtest.py \
+            | tee "$RUNNER_TEMP/temporal-value-backtest.md"
+
       - name: Upload model validation report
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: value-model-validation-report
           path: ${{ runner.temp }}/value-model-validation.md
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload temporal backtest report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-value-backtest-report
+          path: ${{ runner.temp }}/temporal-value-backtest.md
           if-no-files-found: error
           retention-days: 7
