@@ -32,9 +32,21 @@ def _latest(pattern: str, snapshot_dir: Path = SNAPSHOT_DIR) -> Path:
 
 
 def build_feature_matrix(snapshot_dir: Path = SNAPSHOT_DIR) -> pd.DataFrame:
-    gpovalues = pd.read_csv(_latest("gpovalues_*.csv", snapshot_dir))
-    tier_ref = pd.read_csv(_latest("tier_reference_*.csv", snapshot_dir))
+    return build_feature_matrix_from_files(
+        _latest("gpovalues_*.csv", snapshot_dir),
+        _latest("tier_reference_*.csv", snapshot_dir),
+    )
 
+
+def build_feature_matrix_from_files(
+    gpovalues_path: Path,
+    tier_reference_path: Path,
+    *,
+    emit_unmatched_notice: bool = True,
+) -> pd.DataFrame:
+    """Merge one dated gpovalues snapshot with one tier-reference snapshot."""
+    gpovalues = pd.read_csv(gpovalues_path)
+    tier_ref = pd.read_csv(tier_reference_path)
     tier_ref = tier_ref.rename(columns={"item_name": "tier_item_name"})
     tier_ref["join_key"] = tier_ref["tier_item_name"].str.lower().str.strip()
 
@@ -65,7 +77,7 @@ def build_feature_matrix(snapshot_dir: Path = SNAPSHOT_DIR) -> pd.DataFrame:
     merged["has_tier_enrichment"] = merged["tier_item_name"].notna()
 
     unmatched_count = (~merged["has_tier_enrichment"]).sum()
-    if unmatched_count:
+    if unmatched_count and emit_unmatched_notice:
         print(
             f"Note: {unmatched_count} gpovalues item(s) had no tier-list "
             "match (name/shortcut). They still have real price data from "
