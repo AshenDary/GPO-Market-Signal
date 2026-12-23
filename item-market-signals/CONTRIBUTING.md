@@ -30,10 +30,17 @@ Re-evaluate the structural value model against the committed feature matrix:
 python scripts/run_value_model_case_study.py
 ```
 
-This command is offline and read-only. CI runs it after the test suite and
-uploads the Markdown report as a short-lived workflow artifact. See
+Run the time-based backtest against dated gpovalues and tier-reference
+snapshots:
+
+```bash
+python scripts/run_temporal_value_backtest.py
+```
+
+Both commands are offline and read-only. CI runs them after the test suite and
+uploads both Markdown reports as short-lived workflow artifacts. See
 [`MODEL_VALIDATION_CASE_STUDY.md`](MODEL_VALIDATION_CASE_STUDY.md) for
-interpretation and limitations.
+the temporal method, interpretation, and limitations.
 
 Tests must not call the live gpovalues API. Keep network requests in a fetch
 function and test the pure parsing or transformation function with a saved
